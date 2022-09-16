@@ -7,8 +7,8 @@ record - The root tag for all records
 ```
 
 ## Example
-```mcfunction
-give @s music_disc_11{
+```snbt
+{
    id: "test:music_disc_5",
    record: {
       power_level: 5,
