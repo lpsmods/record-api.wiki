@@ -29,3 +29,8 @@ Example
    ]
 }
 ```
+
+---
+
+## How does it work?
+When a creeper gets killed by a skeleton with a bow it calls `function #record:creeper` which spawns all the items that have been added using this API. Using `scoreboard players add #total creeper_drop_music_disc 1` to keep track of the total number of spawned disks, subtracting 1 at the end (Because we only want to drop one disc at a time). Then it slowly kills off one random item (using @r) each time it does this it removes one value from the scoreboard and repeats until one item is left giving you the resulting dropped item.
