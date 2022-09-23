@@ -4,3 +4,4 @@ This wiki contains all the added custom nbt. Everything inside this wiki is free
 
 ## Table Of Contents
 - [Item NBT](./item-nbt)
+- [CustomModelData API](./CustomModelData-API)
