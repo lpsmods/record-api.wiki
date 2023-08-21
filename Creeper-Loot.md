@@ -1,39 +1,32 @@
 Record API introduces a way to easily make your disc drop from a creeper that has been killed by a skeleton shooting a bow and arrow.
 
-## Give Function
-Add the following line inside your give function. Note that your function must contain a /loot command to drop your music disc as an item.
-```mcfunction
-scoreboard players add #total creeper_drop_music_disc 1
+## Register Creeper Drops
+First you will need to create a MCFUNCTION file that will register all your item loot tables.
 ```
-Example
+<datapack>/data/<namespace>/functions/record/register_creeper_drops.mcfunction
+```
+### Example
+The following will add the loot table "example:item/music_disc_5" to the registry.
 ```mcfunction
-# Handles the discs dropping from a creeper
-scoreboard players add #total creeper_drop_music_disc 1
-
-# Spawns the disc from loot_tables
-loot spawn ~ ~ ~ loot example:item/music_disc_5
+data modify storage record:loot_tables creeper append value "example:item/music_disc_5"
 ```
 
-## Function Tag
-Add your give function from above to a tag/functions file.
-Location
+## Add registry file to tag
+Now you will need to add the MCFUNCTION file that you created above to the function tag located:
 ```
-<datapack>/data/record/tags/functions/creeper.json
+<datapack>/data/record/tags/functions/register_creeper_drops.json
 ```
 Example
 ```json
 {
    "replace": false,
    "values": [
-     "example:music_disc_5"
+     "example:record/register_creeper_discs"
    ]
 }
 ```
 
----
 
-## How does it work?
-When a creeper gets killed by a skeleton with a bow it calls `function #record:creeper` which spawns all the items that have been added using this API (Including normal vanilla Minecraft discs). Using `scoreboard players add #total creeper_drop_music_disc 1` to keep track of the total number of spawned disks, subtracting 1 at the end (Because we only want to drop one disc at a time). Then it slowly kills off one random item (using @r) each time it does this it removes one value from the scoreboard and repeats until one item is left giving you the resulting dropped item.
+## Reload and test
+Now in-game run `/reload` to reload the contents of the datapacks. Then run `/function record:reload` to re-register all loot tables. You can then test the loot table by running `/function record:creeper/test` which will drop a random music disc from the registry.
 
-### Cons
-- Could cause a lag spike when you have **A LOT** of custom music discs.
