@@ -6,3 +6,4 @@ This wiki contains all the added custom nbt. Everything inside this wiki is free
 - [Item NBT](./item-nbt)
 - [Built-in CustomModelData](./Built-in-CustomModelData)
 - [Creeper Loot](./Creeper-Loot)
+- [Item NBT](./Item-NBT)
